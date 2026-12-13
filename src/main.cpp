@@ -7,8 +7,8 @@
 #include <time.h>
 
 
-const char *ssid = "SK_WiFiGIGACF1A_2.4G";
-const char *password = "AMHAF@4035";
+const char *ssid = "403CLASS";
+const char *password = "403CLASS";
 
 #define DHTPIN D6
 #define DHTTYPE DHT11
@@ -336,6 +336,28 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .help-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .help-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 3px;
+    }
+    .help-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -407,6 +429,32 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
         </div>
 
         <button type="button" class="btn btn-secondary" id="beepBtn" onclick="testBeep()">부저 테스트</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>사용 설명 도움말</span></div>
+      <div class="help-list">
+        <div class="help-item">
+          <div class="help-title">실시간 상태 확인</div>
+          <div class="help-desc">현재 시각과 온도·습도가 1초마다 자동으로 갱신됩니다. 상단 배지에서 NTP 동기화 여부와 연결 상태를 확인할 수 있습니다.</div>
+        </div>
+        <div class="help-item">
+          <div class="help-title">알람 시간 설정</div>
+          <div class="help-desc">원하는 시/분을 선택한 뒤 <b>알람 설정</b>을 누르면 해당 시각에 부저가 울립니다. <b>알람 해제</b>를 누르면 예약이 꺼지고 울리던 알람도 즉시 멈춥니다.</div>
+        </div>
+        <div class="help-item">
+          <div class="help-title">정각 알림 ON/OFF</div>
+          <div class="help-desc">스위치를 켜 두면 매시 정각(00분 00초)마다 짧은 알림음이 울립니다.</div>
+        </div>
+        <div class="help-item">
+          <div class="help-title">LCD 백라이트</div>
+          <div class="help-desc">시계 본체 LCD 화면의 백라이트를 웹에서 원격으로 켜거나 끌 수 있습니다.</div>
+        </div>
+        <div class="help-item">
+          <div class="help-title">부저 테스트</div>
+          <div class="help-desc">부저 테스트 버튼을 누르면 짧은 테스트 비프음이 울려 부저 동작 여부를 바로 확인할 수 있습니다.</div>
+        </div>
       </div>
     </div>
   </div>
